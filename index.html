@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>For Arnoldo ♡</title>
+<title>For Arnoldo — Always in bloom</title>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#05060d;--panel:#140c1d;--text:#ffe8f2;--sub:#e9a9c8;--muted:#9b7591;--border:#9a5f80}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
-body.blackout{background:#000}
 canvas{display:block;width:100vw;height:100dvh;touch-action:none}
 header{position:absolute;top:3.5%;left:0;width:100%;text-align:center;pointer-events:none;transition:opacity .35s ease}
 h1{font-weight:normal;font-size:clamp(30px,6vw,58px);margin:8px;text-shadow:0 0 24px #f85b9a80}
@@ -20,65 +19,75 @@ button{pointer-events:auto;background:rgba(20,12,29,.8);backdrop-filter:blur(6px
 small{display:block;color:var(--muted);font:10px monospace;margin-top:12px;letter-spacing:1px;pointer-events:none}
 .hud{position:absolute;left:14px;bottom:14px;font:10px monospace;color:#ad759c;pointer-events:none;white-space:pre-line;transition:opacity .35s ease}
 .tip{position:absolute;right:16px;top:16px;font:10px monospace;color:#8e6a84;background:rgba(12,8,18,.45);border:1px solid rgba(140,94,117,.25);padding:8px 10px;border-radius:14px;backdrop-filter:blur(5px);pointer-events:none;transition:opacity .35s ease}
-.overlay{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:20}
-body.blackout .overlay{opacity:1;pointer-events:auto}
-body.blackout header,body.blackout footer,body.blackout .hud,body.blackout .tip{opacity:0}
 @media(max-width:650px){.hud{display:none}.tip{top:auto;bottom:18px;right:12px;font-size:9px}}
+
+header{top:max(5%,env(safe-area-inset-top));z-index:2}header p{letter-spacing:5px;font-size:10px}h1{font-size:clamp(32px,7vw,64px);letter-spacing:-1.5px}header .sub{font:italic 15px Georgia;letter-spacing:0;color:#e4b7cc;margin:8px 0}footer{z-index:3;bottom:max(4%,env(safe-area-inset-bottom));pointer-events:none}footer button{margin:4px;pointer-events:auto}footer h2{margin:4px}footer .dedication{font:italic 14px Georgia;color:#d8a9c2;margin:9px 0 12px}small{font-size:9px;letter-spacing:1.5px}.tip,.hud{display:none!important}button{background:linear-gradient(130deg,#442039,#1a1025);border-color:#b87899;box-shadow:0 4px 24px #d94d8b19;transition:transform .2s}button:active{transform:scale(.96)}#intro,#letter{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at center,#301526,#09060e 65%,#030306);transition:opacity .8s; text-align:center}#intro.hidden,#letter.hidden{opacity:0;pointer-events:none;visibility:hidden}#intro .inside,#letter .inside{max-width:480px;width:100%;padding:34px 18px}#intro .seal{font-size:60px;color:#f8a5c8;text-shadow:0 0 42px #f760b7;animation:pulse 2.5s infinite}#intro h1{margin:18px 0;font-size:clamp(42px,10vw,76px)}.eyebrow{font:10px monospace;letter-spacing:4px;color:#c58ea9}#intro p,#letter p{line-height:1.8;color:#f3d7e4}#letter{background:#050309d9;backdrop-filter:blur(16px)}#letter .inside{border:1px solid #94607866;border-radius:24px;background:linear-gradient(160deg,#251223,#100b17);box-shadow:0 0 80px #f16ea31a}#letter h2{font-size:36px;font-weight:normal;margin:18px 0}#letter p{font-size:17px}#letter .signature{font-style:italic;color:#f6a9cc} @keyframes pulse{50%{transform:scale(1.1);opacity:.8}}@media(max-height:600px){header{top:2%}footer{bottom:1%}header .sub,footer .dedication{display:none}#letter .inside{padding:14px}#letter p{font-size:14px}} @media(prefers-reduced-motion:reduce){#intro .seal{animation:none}}
+#letter{overflow-y:auto}#letter .inside{max-height:calc(100dvh - 48px);overflow-y:auto}header .sub{padding:0 16px;line-height:1.4}
+header .attribution{display:block;font:10px Georgia;letter-spacing:.5px;color:#c99bb5;margin-top:7px}
+/* Keep the animated garden in its own space between the text areas. */
+body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;min-height:0}
+header{position:relative;grid-row:1;top:auto;padding:max(16px,env(safe-area-inset-top)) 8px 8px;z-index:2}
+canvas{grid-row:2;width:100%;height:100%;min-height:0;display:block}
+footer{position:relative;grid-row:3;bottom:auto;padding:6px 8px max(12px,env(safe-area-inset-bottom))}
+header .sub{display:block;margin:8px auto;max-width:650px}
+@media(max-height:600px){header{padding-top:6px}header h1{font-size:clamp(24px,5vw,40px);margin:3px}header .sub{font-size:12px;margin:3px auto}header .attribution{margin-top:3px}footer h2{font-size:22px}footer{padding-bottom:6px}footer button{padding:8px 13px}footer small{margin-top:4px}}
 </style>
 </head>
 <body>
 <canvas id="art" aria-label="Animated code-art chrysanthemums for November"></canvas>
 <header>
-  <p>26 / NOVEMBER · CHRYSANTHEMUM</p>
-  <h1>Happy 6 months</h1>
+  <p>26 NOVEMBER · SIX MONTHS OF US</p>
+  <h1>Happy 6 months</h1><p class="sub">“I love thee to the level of every day’s<br>Most quiet need, by sun and candle-light.”<span class="attribution">— Elizabeth Barrett Browning, Sonnet 43 (1850)</span></p>
 </header>
 <footer>
   <h2>I love you, Arnoldo ♡</h2>
-  <button id="love">make the hearts bloom &lt;3</button>
-  <small>DRAG TO ROTATE · DOUBLE TAP TO GO BLACK / RESTORE</small>
+  <p class="dedication">A little garden that will never fade.</p><button id="love">Make it bloom ♡</button><button id="read">A letter for you</button>
+  <small>DRAG TO ROTATE</small>
 </footer>
 <div class="hud" id="hud"></div>
-<div class="tip">double tap anywhere</div>
-<div class="overlay" id="overlay"></div>
 
+<section id="intro"><div class="inside"><div class="eyebrow">A LITTLE GIFT · 26 NOVEMBER</div><div class="seal">♡</div><h1>For Arnoldo</h1><p>Flowers fade, but these are yours to keep.</p><button id="open">Open your flowers ♡</button></div></section>
+<section id="letter" class="hidden"><div class="inside"><div class="eyebrow">26 NOVEMBER · FOR YOU</div><h2>Arnoldo,</h2><p>Happy six months, baby. Here’s something that'll never wilt or have to worry about hiding, something you can always come back to whenever you want a little gesture of how much you mean to me.</p><p>Here's to everything we’ve have shared, done and all the little moments still to come. If I could give you flowers every day, I would. Until then, these will always be here for you to enjoy.</p><p class="signature">I'll love you. Always. ♡</p><button id="close">Back to our flowers</button></div></section>
 <script>
 const canvas = document.querySelector('#art');
 const ctx = canvas.getContext('2d');
 const TAU = Math.PI * 2;
-const curves = [], dots = [], ribbons = [], hearts = [];
+const curves = [], dots = [], ribbons = [], hearts = [], petals = [], wrapFaces = [];
 const flowerCenters = [
-  {x:-92,y:58,z:-26},
-  {x:92,y:47,z:-14},
-  {x:0,y:122,z:20}
+  {x:-70,y:76,z:-18},
+  {x:70,y:72,z:-12},
+  {x:0,y:136,z:18}
 ];
-const stars = Array.from({length:150},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+0.5,p:Math.random()*8}));
-let W,H,D,scale,angle=0,drag=false,lastX=0,manual=0,blackout=false,lastTap=0;
+const stars = Array.from({length:85},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+0.5,p:Math.random()*8}));
+let fitBounds=null; let pc=1,ps=0; let W,H,D,scale,angle=0,drag=false,lastX=0,manual=0; let revealed=false, revealTime=0, lastFrame=0, dt=1; const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function resize(){
-  D = Math.min(devicePixelRatio || 1, 2);
-  W = innerWidth;
-  H = innerHeight;
+  D = Math.min(devicePixelRatio || 1, 1.5);
+  W = canvas.clientWidth || innerWidth;
+  H = canvas.clientHeight || innerHeight;
   canvas.width = W * D;
   canvas.height = H * D;
   ctx.setTransform(D,0,0,D,0,0);
-  scale = Math.min(W/470, H/620);
+  scale = fitBounds ? Math.min(W*.91/fitBounds.w, H*.90/fitBounds.h) : Math.min(W/440,H/560);
 }
 addEventListener('resize', resize);
 resize();
+if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
 
 function line(points, color, width=.55){curves.push({points,color,width});}
 function dot(p, color, size=.75, alpha=.8){dots.push({p,color,size,alpha});}
 function ribbon(points, color, width=2.5, alpha=.08){ribbons.push({points,color,width,alpha});}
+function face(points, fill, stroke='rgba(255,244,248,.35)', alpha=.9){wrapFaces.push({points,fill,stroke,alpha});}
 
 function project(p){
   let [x,y,z] = p;
-  const c = Math.cos(angle), s = Math.sin(angle);
+  const c = pc, s = ps;
   let X = x*c + z*s;
   let Z = -x*s + z*c;
   let Y = y*.97 - Z*.24;
   Z = y*.24 + Z*.97;
   const f = 650/(650 - Z);
-  return [W/2 + X*f*scale, H*.51 - Y*f*scale, Z, f];
+  return [W/2 + X*f*scale, H/2 + (fitBounds ? fitBounds.mid*scale : 0) - Y*f*scale, Z, f];
 }
 
 function transformPoint(cx,cy,cz,s,tilt,x,y,z){
@@ -119,31 +128,34 @@ function flower(cx,cy,cz,s,tilt,palette){
         );
       }
 
+      // Actual translucent 3D petal surfaces with tapered silhouettes.
+      const outline=[]; for(let i=0;i<=12;i++) outline.push(surface(i/12,-1)); for(let i=12;i>=0;i--) outline.push(surface(i/12,1));
+      petals.push({outline,mid:surface(.48,0),color:col,base:surface(0,0),tip:surface(1,0)});
       // soft filled look behind the wireframe
       let spine=[];
-      for(let i=0;i<=28;i++) spine.push(surface(i/28,0));
+      for(let i=0;i<=14;i++) spine.push(surface(i/14,0));
       ribbon(spine, col, (L.w*2.1)*Math.max(.7,s), L.fill);
 
-      for(let v=-1;v<=1.01;v+=.5){
+      for(let v=-1;v<=1.01;v+=1){
         let p=[];
-        for(let i=0;i<=28;i++) p.push(surface(i/28,v));
+        for(let i=0;i<=14;i++) p.push(surface(i/14,v));
         line(p,col,v===0?.85:.42);
       }
-      for(let i=3;i<28;i+=3){
+      for(let i=3;i<14;i+=4){
         let p=[];
-        for(let q=0;q<=8;q++) p.push(surface(i/28,q/4-1));
+        for(let q=0;q<=4;q++) p.push(surface(i/14,q/2-1));
         line(p,col,.3);
       }
-      for(let i=1;i<=24;i++){
+      for(let i=1;i<=8;i++){
         const sparkle = .65 + .28*Math.sin(i*2.2+j*1.1+k);
-        dot(surface(i/24,Math.sin(i*8.7+j)*.78), col, .72, sparkle);
+        dot(surface(i/8,Math.sin(i*8.7+j)*.78), col, .72, sparkle);
       }
       dot(surface(1,0), '#ffdff2', 1.18, 1);
     }
   });
 
   // fuller luminous blossom body to mash with the wireframe feel
-  for(let i=0;i<260;i++){
+  for(let i=0;i<100;i++){
     const rr = Math.pow(Math.random(), .68)*40;
     const a = Math.random()*TAU;
     const h = 58 - rr*.28 + Math.random()*10;
@@ -151,7 +163,7 @@ function flower(cx,cy,cz,s,tilt,palette){
     dot(p, i%4 ? '#ffbddc' : '#f36bb3', 1.25 + Math.random()*.8, .22 + Math.random()*.25);
   }
 
-  for(let i=0;i<170;i++){
+  for(let i=0;i<100;i++){
     const r = Math.sqrt(i)*1.32;
     const a = i*2.399963;
     dot(transformPoint(cx,cy,cz,s,tilt, r*Math.cos(a), r*Math.sin(a), 62-r*.3), i%3 ? '#ffce65' : '#fff1bc', 1.05, .95);
@@ -190,17 +202,70 @@ function leaf(x,y,z,side,length){
   }
 }
 
-stem(-92,58,-26); stem(92,47,-14); stem(0,122,20);
-leaf(-12,-90,3,-1,104); leaf(13,-116,2,1,110); leaf(-42,-38,-9,-1,75); leaf(38,-20,-8,1,74);
-flower(-92,58,-26,.69,-.3,['#e54d9d','#ff78b7','#b92a78','#ffc2dc']);
-flower(92,47,-14,.71,.31,['#b34ae4','#e36fca','#fa80c3','#ffd0f4']);
-flower(0,122,20,.95,.12,['#ff6aa9','#ff9bcf','#ed388a','#d8459c','#ffc8e4']);
+
+function buildBow(){
+  // The central stem passes through this point; all bow vertices are in scene coordinates.
+  const cx=10, cy=-76, cz=6;
+  const P=(x,y,z)=>[cx+x,cy+y,cz+z];
+  const colors=['rgba(178,43,104,.99)','rgba(239,127,177,.99)','rgba(116,22,66,.99)'];
+  const N=12;
+  for(let i=0;i<N;i++){
+    const a=i*TAU/N,b=(i+1)*TAU/N;
+    const ring=(t,y)=>P(6.5*Math.cos(t),y,6.5*Math.sin(t));
+    face([ring(a,5),ring(b,5),ring(b,-5),ring(a,-5)],colors[i%3]);
+  }
+  // Folded satin loops: each is a closed curved ribbon with a raised outer edge.
+  for(const side of [-1,1]){
+    function loop(t,v){
+      const q=Math.sin(Math.PI*t), a=TAU*t;
+      return P(side*(4+35*q), 7+12*Math.sin(a)+v*(4+5*q), 8+10*q+v*3*Math.cos(a));
+    }
+    for(let i=0;i<16;i++){
+      const a=i/16,b=(i+1)/16;
+      face([loop(a,-1),loop(b,-1),loop(b,1),loop(a,1)],colors[i<8?1:0],'rgba(255,205,230,.24)');
+    }
+    function tail(t,v){return P(side*(4+15*t+5*Math.sin(t*3)), -4-43*t, 9+5*Math.sin(t*4)+v*2);}
+    for(let i=0;i<8;i++){
+      const a=i/8,b=(i+1)/8;
+      const pt=(t,v)=>{const p=tail(t,v);p[0]+=v*(5-1*t);if(t===1)p[1]+=3*(1-Math.abs(v));return p;};
+      face([pt(a,-1),pt(b,-1),pt(b,0),pt(a,0)],colors[0]);
+      face([pt(a,0),pt(b,0),pt(b,1),pt(a,1)],colors[1]);
+    }
+  }
+  face([P(-7,6,12),P(7,6,12),P(8,-5,13),P(-8,-5,13)],colors[1]);
+  face([P(-8,-5,13),P(8,-5,13),P(5,-9,8),P(-5,-9,8)],colors[2]);
+}
+
+buildBow();
+
+stem(-70,76,-18); stem(70,72,-12); stem(0,136,18);
+leaf(-10,-96,3,-1,94); leaf(10,-112,2,1,98); leaf(-30,-54,-9,-1,67); leaf(30,-38,-8,1,67);
+flower(-70,76,-18,.62,-.34,['#e54d9d','#ff78b7','#b92a78','#ffc2dc']);
+flower(70,72,-12,.64,.34,['#b34ae4','#e36fca','#fa80c3','#ffd0f4']);
+flower(0,136,18,.91,.1,['#ff6aa9','#ff9bcf','#ed388a','#d8459c','#ffc8e4']);
+
+// Fit the entire rotating scene to the available canvas, including the petal tips.
+function fitScene(){
+  const points=[...petals.flatMap(p=>p.outline),...curves.flatMap(c=>c.points),...dots.map(d=>d.p),...wrapFaces.flatMap(f=>f.points)];
+  let maxX=0,minY=Infinity,maxY=-Infinity;
+  for(let i=0;i<72;i++){
+    const a=i*TAU/72,c=Math.cos(a),s=Math.sin(a);
+    for(const [x,y,z] of points){
+      const X=x*c+z*s,Z=-x*s+z*c,Y=y*.97-Z*.24, depth=y*.24+Z*.97,f=650/(650-depth);
+      maxX=Math.max(maxX,Math.abs(X*f));minY=Math.min(minY,Y*f);maxY=Math.max(maxY,Y*f);
+    }
+  }
+  fitBounds={w:2*maxX+12,h:maxY-minY+12,mid:(maxY+minY)/2};
+  resize();
+}
+fitScene();
 
 function spawnHeartAtProjected(x,y,burst=false){
+  if(hearts.length>=180) return;
   hearts.push({
     x, y,
-    vx:(Math.random()-.5)*(burst?2.4:1.3),
-    vy:-(burst?2.6:1.2)-Math.random()*(burst?2.1:1.2),
+    vx:(Math.random()-.5)*(burst?8:2.1),
+    vy:-(burst?3.5:1.2)-Math.random()*(burst?4:1.8),
     size:(burst?8:5)+Math.random()*(burst?11:7),
     phase:Math.random()*TAU,
     life:1,
@@ -211,35 +276,24 @@ function spawnHeartAtProjected(x,y,burst=false){
 
 function emitFromFlowers(countEach=1, burst=false){
   for(const c of flowerCenters){
-    const [x,y] = project([c.x,c.y,c.z]);
+    const [x,y] = project([c.x,c.y,c.z+42]);
     for(let i=0;i<countEach;i++) spawnHeartAtProjected(x,y,burst);
   }
 }
 
-function toggleBlackout(){
-  blackout = !blackout;
-  document.body.classList.toggle('blackout', blackout);
-}
+
 
 document.querySelector('#love').onclick=()=>emitFromFlowers(22,true);
 
-canvas.onpointerdown = e => {
-  const now = performance.now();
-  if(now - lastTap < 280) toggleBlackout();
-  lastTap = now;
-  drag = true;
-  lastX = e.clientX;
-  canvas.setPointerCapture?.(e.pointerId);
-};
-canvas.onpointermove = e => { if(drag){ manual += (e.clientX-lastX)*.012; lastX = e.clientX; } };
-canvas.onpointerup = canvas.onpointercancel = ()=> drag=false;
-canvas.addEventListener('dblclick', e => { e.preventDefault(); toggleBlackout(); });
-document.querySelector('#overlay').addEventListener('dblclick', e => { e.preventDefault(); toggleBlackout(); });
-document.querySelector('#overlay').addEventListener('pointerdown', e => {
-  const now = performance.now();
-  if(now - lastTap < 280) toggleBlackout();
-  lastTap = now;
-});
+// Drag the bouquet to rotate it.
+let startX=0,startY=0, moved=false;
+canvas.onpointerdown=e=>{drag=true;moved=false;startX=lastX=e.clientX;startY=e.clientY;canvas.setPointerCapture?.(e.pointerId);};
+canvas.onpointermove=e=>{if(drag){if(Math.hypot(e.clientX-startX,e.clientY-startY)>8)moved=true; if(moved)manual+=(e.clientX-lastX)*.012;lastX=e.clientX;}};
+canvas.onpointerup=()=>{drag=false;};canvas.onpointercancel=()=>{drag=false;};
+document.querySelector('#open').onclick=()=>{revealed=true;revealTime=performance.now();document.querySelector('#intro').classList.add('hidden');emitFromFlowers(18,true);};
+document.querySelector('#read').onclick=()=>document.querySelector('#letter').classList.remove('hidden');
+document.querySelector('#close').onclick=()=>document.querySelector('#letter').classList.add('hidden');
+addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelector('#letter').classList.add('hidden');}});
 
 function drawHeartShape(x,y,r,rotation){
   ctx.save();
@@ -254,16 +308,47 @@ function drawHeartShape(x,y,r,rotation){
   ctx.restore();
 }
 
-function frame(ms){
-  const t = ms*.001;
-  angle = manual + Math.sin(t*.48)*.37;
+function drawBow(){
+  const panels = wrapFaces.map(f=>{
+    const pts = f.points.map(project);
+    let z = 0;
+    for(const p of pts) z += p[2];
+    return {f, pts, z:z/pts.length};
+  }).sort((a,b)=>a.z-b.z);
 
-  ctx.fillStyle = blackout ? '#000' : '#05060d';
-  ctx.fillRect(0,0,W,H);
-  if(blackout){
-    requestAnimationFrame(frame);
-    return;
+  ctx.save();
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.lineJoin = 'round';
+  for(const item of panels){
+    const {f, pts} = item;
+    let minY=Infinity,maxY=-Infinity,minX=Infinity,maxX=-Infinity;
+    for(const p of pts){ if(p[1]<minY)minY=p[1]; if(p[1]>maxY)maxY=p[1]; if(p[0]<minX)minX=p[0]; if(p[0]>maxX)maxX=p[0]; }
+    const grad = ctx.createLinearGradient((minX+maxX)/2, minY, (minX+maxX)/2, maxY);
+    grad.addColorStop(0, 'rgba(255,255,255,.10)');
+    grad.addColorStop(.12, f.fill);
+    grad.addColorStop(1, f.fill.replace(/rgba\(([^,]+),([^,]+),([^,]+),[^\)]+\)/,'rgba($1,$2,$3,.78)'));
+    ctx.globalAlpha = f.alpha;
+    ctx.beginPath();
+    pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.strokeStyle = f.stroke;
+    ctx.lineWidth = 1;
+    ctx.stroke();
   }
+  ctx.restore();
+}
+
+function frame(ms){
+  requestAnimationFrame(frame);
+  if(!revealed || document.hidden || !document.querySelector("#letter").classList.contains("hidden")) {lastFrame=ms;return;}
+  if(lastFrame && ms-lastFrame<30)return;
+  const t = ms*.001; dt=Math.min(2.5, (ms-(lastFrame||ms-16.67))/16.67);lastFrame=ms;
+  angle = manual + (reduced?0:Math.sin(t*.48)*.37); pc=Math.cos(angle); ps=Math.sin(angle);
+
+  ctx.fillStyle = '#05060d';
+  ctx.fillRect(0,0,W,H);
 
   const glow = ctx.createRadialGradient(W/2,H*.47,0,W/2,H*.47,Math.min(W,H)*.49);
   glow.addColorStop(0,'#261030');
@@ -279,6 +364,10 @@ function frame(ms){
   }
   ctx.globalAlpha = 1;
 
+  // Depth-sorted petal silhouettes, with soft gradients and bright tips.
+  ctx.globalAlpha=1;
+  const faces=petals.map(p=>({p,z:project(p.mid)[2]})).sort((a,b)=>a.z-b.z);
+  for(const {p} of faces){const a=project(p.base),b=project(p.tip);const g=ctx.createLinearGradient(a[0],a[1],b[0],b[1]);g.addColorStop(0,'#38102688');g.addColorStop(.6,p.color+'55');g.addColorStop(1,'#ffd4ed88');ctx.fillStyle=g;ctx.beginPath();p.outline.forEach((v,i)=>{const [x,y]=project(v);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fill();}
   // soft bloom ribbons first
   const ribbonItems = ribbons.map(r=>({r,z:project(r.points[r.points.length>>1])[2]})).sort((a,b)=>a.z-b.z);
   ctx.lineCap='round';
@@ -314,14 +403,16 @@ function frame(ms){
   ctx.globalCompositeOperation = 'source-over';
   ctx.globalAlpha = 1;
 
+  drawBow();
+
   // hearts now emit from the actual flowers
-  if(Math.random()<.11) emitFromFlowers(1,false);
+  if(revealed && !reduced && Math.random()<.055*dt) emitFromFlowers(1,false);
   for(let i=hearts.length-1;i>=0;i--){
     const h = hearts[i];
-    h.vy += .012;
-    h.x += h.vx + Math.sin(t+h.phase)*.22;
-    h.y += h.vy;
-    h.life -= h.decay;
+    h.vy += .019*dt;
+    h.x += (h.vx + Math.sin(t+h.phase)*.22)*dt;
+    h.y += h.vy*dt;
+    h.life -= h.decay*dt;
     if(h.life<=0 || h.y < -40 || h.x < -60 || h.x > W+60){ hearts.splice(i,1); continue; }
     ctx.globalAlpha = Math.max(0,h.life) * (.5 + .35*Math.sin(t*2+h.phase));
     ctx.fillStyle = i%3 ? '#ff78ac' : '#ffc0d8';
@@ -329,11 +420,10 @@ function frame(ms){
   }
   ctx.globalAlpha = 1;
 
-  document.querySelector('#hud').textContent = `// procedural geometry\n${curves.length} curves · ${dots.length} points\nhearts emit from each flower`;
-  requestAnimationFrame(frame);
+  canvas.style.opacity=revealed?Math.min(1,(ms-revealTime)/1200):0;
+
 }
 
-emitFromFlowers(8,true);
 requestAnimationFrame(frame);
 </script>
 </body>
